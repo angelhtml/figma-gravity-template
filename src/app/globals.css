@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@plugin "@midudev/tailwind-animations";
+
+
+@import url('https://fonts.googleapis.com/css2?family=Parastoo:wght@400..700&display=swap');
+
+
+:root {
+  --background: #141619;
+  --gradiant: linear-gradient(180deg, #665DCD 0%, #332F67 48.08%, #3801FF 100%);
+  --smoke-white: #E5E5E5;
+  --normal-purple: #665DCD;
+  --normal-yellow: #B8A84B;
+  --galss: #ffffff26;
+}
+
+@theme {
+  /* custom colors */
+  --color-prime: var(--background);
+  --color-n-purple: var(--normal-purple);
+  --color-n-yellow: var(--normal-yellow);
+  --color-smoke-white: var(--smoke-white);
+  --color-glass: var(--glass);
+  /* custom font */
+  --font-main: "Parastoo", serif;
+}
+
+body {
+  color: #ffffff;
+  background: var(--background);
+  font-family: "Parastoo", serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+@layer base{
+  body{
+    font-family: "Parastoo", serif;
+  }
+  button{
+    cursor: pointer;
+  }
+}
+
+@layer components{
+  .glass_purple{
+    color: rgba(255, 255, 255, 0.691);
+    background-color: rgba(177, 92, 213, 0.15);
+    backdrop-filter: blur(0px);  /*blur effect*/
+    -webkit-backdrop-filter: blur(0px);
+    border-radius: 5px;
+    border: 1.5px solid rgba(210, 142, 224, 0.18);
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.1), 0 6px 20px 0 rgba(0, 0, 0, 0.1);
+    & :hover{
+      color: white;
+    }
+  }
+  .blub{
+    /* background-blob-service-1.png */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: "500px";
+    height: "500px";
+  background: url("../../public/background-blob-service-1.png");
+  transform: rotate(60deg);
+  }
+  .image_container{
+    background: url("../../public/shadow.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+  }
+}
+
+
+
+.swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  text-align: center;
+  line-height: 20px;
+  font-size: 12px;
+  color: #333333;
+  opacity: 1;
+  background: #333333 !important;
+  position: relative;
+  top: 1rem !important;
+}
+
+.swiper-pagination-bullet-active {
+  display: flex;
+  position: relative;
+  top: 1rem !important;
+  width: 8px !important;
+  height: 8px !important;
+  color: #fff;
+  background: var(--gradiant) !important;
+  border-radius: 360px;
+}
